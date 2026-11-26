@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Padikkam · Learn Malayalam</title>
+<meta name="description" content="A free beginner's study app for Malayalam: the script, everyday words, useful phrases, flashcards with spaced repetition, and quizzes.">
+<meta name="theme-color" content="#1F5F3F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF7EE; --card:#FFFFFF; --ink:#1E1D1A; --muted:#6B675E; --line:#E9E1CF;
+  --green:#1F5F3F; --green-2:#2E7D55; --green-soft:#E4F0E8;
+  --gold:#B8901C; --gold-soft:#F6EBC8; --red:#B3412E; --red-soft:#F7E1DC;
+  --shadow:0 1px 2px rgba(30,29,26,.06),0 4px 16px rgba(30,29,26,.06);
+  --ml:"Noto Sans Malayalam","Malayalam Sangam MN","Malayalam MN","Nirmala UI","Kartika",sans-serif;
+  --ui:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#121410;--card:#1B1E18;--ink:#EDEAE2;--muted:#A29E93;--line:#2D3128;
+    --green:#6FC394;--green-2:#86D3A8;--green-soft:#1F3428;--gold:#D9B64D;--gold-soft:#3A321A;
+    --red:#E58A78;--red-soft:#3D231E;--shadow:none}
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);-webkit-font-smoothing:antialiased}
+body{min-height:100vh;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.ml{font-family:var(--ml)}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+/* Header with kasavu-style gold border */
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:3px double var(--gold)}
+.top-in{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 16px}
+.brand{display:flex;align-items:baseline;gap:8px;text-decoration:none}
+.brand b{font-family:var(--ml);font-size:22px;color:var(--green)}
+.brand span{font-weight:600;font-size:15px;color:var(--muted)}
+.top-stats{margin-left:auto;display:flex;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600}
+main{max-width:960px;margin:0 auto;padding:20px 16px 32px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs-in{max-width:960px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;text-decoration:none;font-size:12px;font-weight:600;color:var(--muted)}
+.tabs a .ic{font-family:var(--ml);font-size:20px;line-height:1.2}
+.tabs a.on{color:var(--green)}
+h1{font-size:28px;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:19px;margin:28px 0 12px}
+h3{font-size:16px;margin:0 0 4px}
+p{line-height:1.55}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.pad{padding:16px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:560px){.g4{grid-template-columns:repeat(2,1fr)}}
+.stat{padding:14px 16px}
+.stat .n{font-size:26px;font-weight:700}
+.stat .l{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.hero{padding:22px;background:linear-gradient(135deg,var(--green),var(--green-2));color:#fff;border:none;border-radius:var(--r);position:relative;overflow:hidden}
+@media (prefers-color-scheme:dark){.hero{background:linear-gradient(135deg,#1F5F3F,#2E7D55)}}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(90deg,#D9B64D 0 14px,#B8901C 14px 18px)}
+.hero h1{color:#fff}
+.hero p{margin:4px 0 16px;opacity:.92}
+.hero .big-ml{font-family:var(--ml);font-size:40px;font-weight:700;line-height:1.3}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--card);padding:10px 16px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none}
+.btn.pri{background:var(--green);border-color:var(--green);color:#fff}
+@media (prefers-color-scheme:dark){.btn.pri{color:#0f1a13}}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.hero .btn{background:#fff;color:#1F5F3F;border-color:#fff}
+.hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.deck{display:flex;gap:14px;align-items:center;padding:14px 16px;text-decoration:none}
+.deck .glyph{flex:none;width:52px;height:52px;border-radius:12px;background:var(--gold-soft);color:var(--gold);display:grid;place-items:center;font-family:var(--ml);font-size:24px;font-weight:700}
+.deck .meta{flex:1;min-width:0}
+.deck .meta small{color:var(--muted);font-size:13px}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
+.step{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--muted)}
+.step.done{background:var(--green);border-color:var(--green);color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.tile{position:relative;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.tile .g{font-family:var(--ml);font-size:32px;line-height:1.25}
+.tile .t{font-size:13px;color:var(--muted);font-weight:600}
+.tile.known::after{content:"";position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--green)}
+.tile.wide .g{font-size:26px}
+.list .item{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line)}
+.list .item:first-child{border-top:none}
+.list .item .mlw{font-family:var(--ml);font-size:20px;font-weight:600}
+.list .item .tr{color:var(--green);font-size:14px;font-weight:600}
+.list .item .en{color:var(--muted);font-size:14px}
+.list .item .txt{flex:1;min-width:0}
+.dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dot.b1{background:var(--gold)} .dot.b2,.dot.b3{background:var(--green-2)} .dot.b4,.dot.b5{background:var(--green)}
+.spk{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:16px}
+.back{display:inline-flex;gap:6px;align-items:center;color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;margin-bottom:12px}
+.seg{display:inline-flex;background:var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{border:none;background:transparent;padding:8px 12px;border-radius:9px;font-weight:600;font-size:14px;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+/* flashcard */
+.fc-wrap{max-width:520px;margin:0 auto}
+.fc{min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 20px;cursor:pointer;user-select:none}
+.fc .front{font-family:var(--ml);font-size:64px;font-weight:600;line-height:1.3;word-break:break-word}
+.fc .front.sm{font-size:34px}
+.fc .front.en{font-family:var(--ui);font-size:28px}
+.fc .tap{color:var(--muted);font-size:13px;margin-top:14px}
+.fc .ans{margin-top:16px;border-top:1px dashed var(--line);padding-top:16px;width:100%}
+.fc .ans .tr{font-size:22px;font-weight:700;color:var(--green)}
+.fc .ans .en{font-size:18px;margin-top:4px}
+.fc .ans .hint{font-size:14px;color:var(--muted);margin-top:8px}
+.ex{margin-top:12px;display:inline-flex;gap:10px;align-items:center;background:var(--gold-soft);padding:8px 12px;border-radius:12px;font-size:14px}
+.ex .ml{font-size:18px}
+.progress-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:13px;color:var(--muted);font-weight:600}
+.progress-top .bar{flex:1;margin:0}
+.fc-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.fc-btns .btn{padding:14px}
+.btn.again{background:var(--red-soft);border-color:transparent;color:var(--red)}
+.btn.good{background:var(--green-soft);border-color:transparent;color:var(--green)}
+/* quiz */
+.q-prompt{text-align:center;padding:28px 16px}
+.q-prompt .qml{font-family:var(--ml);font-size:54px;font-weight:600;line-height:1.3}
+.q-prompt .qml.sm{font-size:30px}
+.q-prompt .qen{font-size:26px;font-weight:700}
+.q-prompt .lab{color:var(--muted);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+@media (max-width:420px){.opts.long{grid-template-columns:1fr}}
+.opt{padding:16px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:600;font-size:16px;min-height:62px}
+.opt.mlo{font-family:var(--ml);font-size:22px}
+.opt.right{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft);color:var(--red)}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.feedback.ok{background:var(--green-soft);color:var(--green)}
+.feedback.no{background:var(--red-soft);color:var(--red)}
+.result{text-align:center;padding:32px 18px}
+.result .score{font-size:56px;font-weight:800;color:var(--green)}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:50;padding:16px}
+.modal .card{width:100%;max-width:420px;padding:26px 22px;text-align:center;position:relative}
+.modal .x{position:absolute;top:10px;right:12px;border:none;background:none;font-size:22px;color:var(--muted)}
+.modal .glyph{font-family:var(--ml);font-size:96px;line-height:1.25;color:var(--green)}
+.modal .tr{font-size:24px;font-weight:700}
+.modal .hint{color:var(--muted);margin:6px 0 0}
+.tip{border-left:4px solid var(--gold);background:var(--gold-soft);padding:12px 14px;border-radius:0 12px 12px 0;font-size:14px;line-height:1.5;margin:14px 0}
+.guide h2{margin-top:30px}
+.guide .card{margin-bottom:12px}
+.guide table{width:100%;border-collapse:collapse;font-size:14px}
+.guide td,.guide th{padding:8px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.guide th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border-top:none}
+.guide td.ml{font-size:18px}
+.sentence{padding:12px 16px;border-top:1px solid var(--line)}
+.sentence:first-child{border-top:none}
+.sentence .ml{font-size:19px;font-weight:600}
+.sentence .tr{color:var(--green);font-size:14px;font-weight:600}
+.sentence .gl{color:var(--muted);font-size:13px;font-style:italic}
+.sentence .en{font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:60;max-width:90vw;text-align:center}
+.muted{color:var(--muted)}
+.center{text-align:center}
+footer{max-width:960px;margin:0 auto;padding:0 16px 24px;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="#/"><b>പഠിക്കാം</b><span>Padikkam</span></a>
+  <div class="top-stats" id="topStats"></div>
+</div></header>
+<main id="app" aria-live="polite"></main>
+<footer>Padikkam · a free beginner's Malayalam study app. Progress is saved in this browser only.</footer>
+<nav class="tabs"><div class="tabs-in" id="tabs"></div></nav>
+
+<script>
+"use strict";
+/* =========================================================
+   DATA
+   Item arrays: [malayalam, romanization, english, hint?, exampleML?, exampleTr?, exampleEn?]
+   Romanization follows ISO 15919 (ā ī ū = long vowels; ṭ ḍ ṇ ḷ = tongue curled back;
+   ḻ = "zh"; ṟ = trilled r; ŭ = the short muted "u" at the end of many words).
+   ========================================================= */
+const RAW = {
+  vowels: [
+    ["അ","a","“u” in cup / “a” in about","","അമ്മ","amma","mother"],
+    ["ആ","ā","“a” in father","","ആന","āna","elephant"],
+    ["ഇ","i","“i” in sit","","ഇല","ila","leaf"],
+    ["ഈ","ī","“ee” in see","","ഈച്ച","īcca","housefly"],
+    ["ഉ","u","“u” in put","","ഉപ്പ്","uppŭ","salt"],
+    ["ഊ","ū","“oo” in food","","ഊഞ്ഞാൽ","ūññāl","swing"],
+    ["ഋ","ṛ","“ri” in rim (Sanskrit words)","","ഋഷി","ṛṣi","sage"],
+    ["എ","e","“e” in pet","","എലി","eli","rat"],
+    ["ഏ","ē","“a” in cake, held longer","","ഏണി","ēṇi","ladder"],
+    ["ഐ","ai","“i” in kite","","ഐക്യം","aikyam","unity"],
+    ["ഒ","o","short “o”, as in obey","","ഒട്ടകം","oṭṭakam","camel"],
+    ["ഓ","ō","“o” in go, held longer","","ഓല","ōla","palm leaf"],
+    ["ഔ","au","“ow” in cow","","ഔഷധം","auṣadham","medicine"],
+    ["അം","aṃ","ends in a nasal “m”","","മരം","maram","tree"],
+    ["അഃ","aḥ","a soft breathy “h” after the vowel (rare)","","ദുഃഖം","duḥkham","sorrow"]
+  ],
+  signs: [
+    ["ക","ka","No sign: every consonant already carries a built-in “a”"],
+    ["കാ","kā","Sign ◌ാ — written after the letter"],
+    ["കി","ki","Sign ◌ി — written after the letter"],
+    ["കീ","kī","Sign ◌ീ — written after the letter"],
+    ["കു","ku","Sign ◌ു — attaches to the letter"],
+    ["കൂ","kū","Sign ◌ൂ — attaches to the letter"],
+    ["കൃ","kṛ","Sign ◌ൃ — attaches to the letter"],
+    ["കെ","ke","Sign െ◌ — written BEFORE the letter"],
+    ["കേ","kē","Sign േ◌ — written BEFORE the letter"],
+    ["കൈ","kai","Sign ൈ◌ — written BEFORE the letter"],
+    ["കൊ","ko","Two parts: െ◌ before + ◌ാ after"],
+    ["കോ","kō","Two parts: േ◌ before + ◌ാ after"],
+    ["കൗ","kau","Sign ◌ൗ — written after the letter"],
+    ["കം","kaṃ","Anusvaram ◌ം — adds an “m” sound"],
+    ["കഃ","kaḥ","Visargam ◌ഃ — adds a breathy “h”"],
+    ["ക്","k / kŭ","Chandrakkala ◌് — removes the vowel; at the end of a word it sounds like a short muted “u”"]
+  ],
+  consonants: [
+    ["ക","ka","plain “k”, as in skin","","കപ്പൽ","kappal","ship"],
+    ["ഖ","kha","“k” with a puff of air, as in kite","","ഖനി","khani","mine"],
+    ["ഗ","ga","“g” in go","","ഗാനം","gānam","song"],
+    ["ഘ","gha","breathy “g”","","ഘടികാരം","ghaṭikāram","clock"],
+    ["ങ","ṅa","“ng” in sing (rarely starts a word)","","മാങ്ങ","māṅṅa","mango"],
+    ["ച","ca","“ch” in chair (no puff of air)","","ചക്ക","cakka","jackfruit"],
+    ["ഛ","cha","“ch” with a puff of air","","ഛായ","chāya","shade, image"],
+    ["ജ","ja","“j” in jam","","ജനൽ","janal","window"],
+    ["ഝ","jha","breathy “j” (very rare)","","ഝരി","jhari","stream"],
+    ["ഞ","ña","“ny” in canyon","","ഞണ്ട്","ñaṇṭŭ","crab"],
+    ["ട","ṭa","“t” with the tongue curled back","","ടയർ","ṭayar","tyre"],
+    ["ഠ","ṭha","curled-back “t” with a puff of air","","പാഠം","pāṭham","lesson"],
+    ["ഡ","ḍa","“d” with the tongue curled back","","ഡോക്ടർ","ḍōkṭar","doctor"],
+    ["ഢ","ḍha","breathy curled-back “d” (rare)","","ഗാഢം","gāḍham","intense, deep"],
+    ["ണ","ṇa","“n” with the tongue curled back","","കണ്ണ്","kaṇṇŭ","eye"],
+    ["ത","ta","soft “t” with the tongue on the teeth (like Spanish t)","","തത്ത","tatta","parrot"],
+    ["ഥ","tha","soft “t” with a puff of air","","രഥം","ratham","chariot"],
+    ["ദ","da","soft “d” with the tongue on the teeth (like “th” in this)","","ദൈവം","daivam","god"],
+    ["ധ","dha","breathy soft “d”","","ധനം","dhanam","wealth"],
+    ["ന","na","“n” in net","","നദി","nadi","river"],
+    ["പ","pa","plain “p”, as in spin","","പൂച്ച","pūcca","cat"],
+    ["ഫ","pha","“p” with a puff of air; “f” in English loanwords","","ഫലം","phalam","fruit, result"],
+    ["ബ","ba","“b” in bat","","ബസ്","bas","bus"],
+    ["ഭ","bha","breathy “b”","","ഭൂമി","bhūmi","earth"],
+    ["മ","ma","“m” in man","","മഴ","maḻa","rain"],
+    ["യ","ya","“y” in yes","","യാത്ര","yātra","journey"],
+    ["ര","ra","soft tapped “r”","","രാജാവ്","rājāvŭ","king"],
+    ["ല","la","“l” in leaf","","ലോകം","lōkam","world"],
+    ["വ","va","between “v” and “w”","","വീട്","vīṭŭ","house"],
+    ["ശ","śa","“sh” in ship","","ശംഖ്","śaṅkhŭ","conch shell"],
+    ["ഷ","ṣa","“sh” with the tongue curled back","","ഭാഷ","bhāṣa","language"],
+    ["സ","sa","“s” in sun","","സൂര്യൻ","sūryan","sun"],
+    ["ഹ","ha","“h” in hat","","ഹൃദയം","hṛdayam","heart"],
+    ["ള","ḷa","“l” with the tongue curled back","","വെള്ളം","veḷḷam","water"],
+    ["ഴ","ḻa","the famous “zh” — tongue curled back, between r and l","","പുഴ","puḻa","river"],
+    ["റ","ṟa","strong trilled “r”; doubled (റ്റ) it sounds like “tt”","","ആറ്","āṟŭ","six; river"]
+  ],
+  chillu: [
+    ["ൺ","ṇ","final curled-back “n”","","കൂൺ","kūṇ","mushroom"],
+    ["ൻ","n","final “n”","","അവൻ","avan","he"],
+    ["ർ","r","final “r”","","അവർ","avar","they"],
+    ["ൽ","l","final “l”","","കടൽ","kaṭal","sea"],
+    ["ൾ","ḷ","final curled-back “l”","","അവൾ","avaḷ","she"]
+  ],
+  conjuncts: [
+    ["ക്ക","kka","double k","","ചക്ക","cakka","jackfruit"],
+    ["ങ്ങ","ṅṅa","long “ng”","","മാങ്ങ","māṅṅa","mango"],
+    ["ച്ച","cca","double ch","","പൂച്ച","pūcca","cat"],
+    ["ഞ്ഞ","ñña","long “ny”","","മഞ്ഞ","mañña","yellow"],
+    ["ട്ട","ṭṭa","double curled-back t","","മുട്ട","muṭṭa","egg"],
+    ["ണ്ണ","ṇṇa","double curled-back n","","കണ്ണ്","kaṇṇŭ","eye"],
+    ["ത്ത","tta","double soft t","","തത്ത","tatta","parrot"],
+    ["ന്ന","nna","double n","","ഒന്ന്","onnŭ","one"],
+    ["പ്പ","ppa","double p","","ഉപ്പ്","uppŭ","salt"],
+    ["മ്മ","mma","double m","","അമ്മ","amma","mother"],
+    ["ല്ല","lla","double l","","നല്ല","nalla","good"],
+    ["ള്ള","ḷḷa","double curled-back l","","വെള്ളം","veḷḷam","water"],
+    ["റ്റ","ṟṟa","sounds like “tt”","","കാറ്റ്","kāṟṟŭ","wind"],
+    ["ന്റ","nṟa","sounds like “nd”","","എന്റെ","ente","my"],
+    ["ണ്ട","ṇṭa","“nd” with the tongue curled back","","രണ്ട്","raṇṭŭ","two"],
+    ["ന്ത","nta","soft “nt”","","എന്താണ്","entāṇŭ","what is it?"],
+    ["മ്പ","mpa","often sounds like “mb”","","പാമ്പ്","pāmpŭ","snake"],
+    ["ഞ്ച","ñca","“nch”","","അഞ്ച്","añcŭ","five"],
+    ["ക്ഷ","kṣa","“ksh”","","ക്ഷമ","kṣama","patience"],
+    ["ത്ര","tra","soft t + r","","യാത്ര","yātra","journey"],
+    ["പ്ര","pra","“pr”","","പ്രശ്നം","praśnam","problem"],
+    ["സ്ത","sta","“st”","","പുസ്തകം","pustakam","book"]
+  ],
+  numbers: [
+    ["പൂജ്യം","pūjyam","0"],
+    ["ഒന്ന്","onnŭ","1","Old Malayalam numeral: ൧"],
+    ["രണ്ട്","raṇṭŭ","2","Old Malayalam numeral: ൨"],
+    ["മൂന്ന്","mūnnŭ","3","Old Malayalam numeral: ൩"],
+    ["നാല്","nālŭ","4","Old Malayalam numeral: ൪"],
+    ["അഞ്ച്","añcŭ","5","Old Malayalam numeral: ൫"],
+    ["ആറ്","āṟŭ","6","Old Malayalam numeral: ൬"],
+    ["ഏഴ്","ēḻŭ","7","Old Malayalam numeral: ൭"],
+    ["എട്ട്","eṭṭŭ","8","Old Malayalam numeral: ൮"],
+    ["ഒൻപത്","onpatŭ","9","Old Malayalam numeral: ൯"],
+    ["പത്ത്","pattŭ","10","Old Malayalam numeral: ൰"],
+    ["പതിനൊന്ന്","patinonnŭ","11"],
+    ["പന്ത്രണ്ട്","pantraṇṭŭ","12"],
+    ["ഇരുപത്","irupatŭ","20"],
+    ["അമ്പത്","ampatŭ","50"],
+    ["നൂറ്","nūṟŭ","100"],
+    ["ആയിരം","āyiram","1,000"]
+  ],
+  pronouns: [
+    ["ഞാൻ","ñān","I"],
+    ["നീ","nī","you (informal)","Use with close friends, younger people, kids"],
+    ["നിങ്ങൾ","niṅṅaḷ","you (polite / plural)","The safe choice with strangers and elders"],
+    ["അവൻ","avan","he"],
+    ["അവൾ","avaḷ","she"],
+    ["അവർ","avar","they; he/she (respectful)"],
+    ["നമ്മൾ","nammaḷ","we (including you)"],
+    ["ഞങ്ങൾ","ñaṅṅaḷ","we (not including you)"],
+    ["ഇത്","itŭ","this"],
+    ["അത്","atŭ","that"],
+    ["എന്റെ","ente","my"],
+    ["നിങ്ങളുടെ","niṅṅaḷuṭe","your (polite)"]
+  ],
+  family: [
+    ["അമ്മ","amma","mother"],
+    ["അച്ഛൻ","acchan","father"],
+    ["ചേട്ടൻ","cēṭṭan","older brother","Also used to politely address an older man"],
+    ["ചേച്ചി","cēcci","older sister","Also used to politely address an older woman"],
+    ["അനിയൻ","aniyan","younger brother"],
+    ["അനിയത്തി","aniyatti","younger sister"],
+    ["അപ്പൂപ്പൻ","appūppan","grandfather"],
+    ["അമ്മൂമ്മ","ammūmma","grandmother"],
+    ["മകൻ","makan","son"],
+    ["മകൾ","makaḷ","daughter"],
+    ["ഭർത്താവ്","bharttāvŭ","husband"],
+    ["ഭാര്യ","bhārya","wife"],
+    ["കുടുംബം","kuṭumbam","family"],
+    ["സുഹൃത്ത്","suhṛttŭ","friend"]
+  ],
+  food: [
+    ["ചോറ്","cōṟŭ","cooked rice"],
+    ["വെള്ളം","veḷḷam","water"],
+    ["ചായ","cāya","tea"],
+    ["കാപ്പി","kāppi","coffee"],
+    ["പാൽ","pāl","milk"],
+    ["മീൻ","mīn","fish"],
+    ["ഇറച്ചി","iṟacci","meat"],
+    ["മുട്ട","muṭṭa","egg"],
+    ["പഴം","paḻam","banana; fruit"],
+    ["തേങ്ങ","tēṅṅa","coconut"],
+    ["മാങ്ങ","māṅṅa","mango"],
+    ["ഉപ്പ്","uppŭ","salt"],
+    ["പഞ്ചസാര","pañcasāra","sugar"],
+    ["എരിവ്","erivŭ","spiciness"],
+    ["മധുരം","madhuram","sweetness"],
+    ["ഭക്ഷണം","bhakṣaṇam","food, meal"]
+  ],
+  colors: [
+    ["ചുവപ്പ്","cuvappŭ","red"],
+    ["പച്ച","pacca","green"],
+    ["മഞ്ഞ","mañña","yellow"],
+    ["നീല","nīla","blue"],
+    ["കറുപ്പ്","kaṟuppŭ","black"],
+    ["വെളുപ്പ്","veḷuppŭ","white"],
+    ["നിറം","niṟam","colour"]
+  ],
+  body: [
+    ["തല","tala","head"],
+    ["മുടി","muṭi","hair"],
+    ["കണ്ണ്","kaṇṇŭ","eye"],
+    ["മൂക്ക്","mūkkŭ","nose"],
+    ["ചെവി","cevi","ear"],
+    ["വായ","vāya","mouth"],
+    ["പല്ല്","pallŭ","tooth"],
+    ["കൈ","kai","hand, arm"],
+    ["കാല്","kālŭ","leg, foot"],
+    ["വയറ്","vayaṟŭ","stomach"]
+  ],
+  world: [
+    ["വീട്","vīṭŭ","house, home"],
+    ["മരം","maram","tree"],
+    ["പൂവ്","pūvŭ","flower"],
+    ["കടൽ","kaṭal","sea"],
+    ["പുഴ","puḻa","river"],
+    ["മഴ","maḻa","rain"],
+    ["സൂര്യൻ","sūryan","sun"],
+    ["ചന്ദ്രൻ","candran","moon"],
+    ["ആകാശം","ākāśam","sky"],
+    ["മല","mala","hill, mountain"],
+    ["നാട്","nāṭŭ","homeland, hometown"],
+    ["കട","kaṭa","shop"],
+    ["ആന","āna","elephant"],
+    ["പൂച്ച","pūcca","cat"],
+    ["പട്ടി","paṭṭi","dog"],
+    ["പക്ഷി","pakṣi","bird"]
+  ],
+  time: [
+    ["ഇന്ന്","innŭ","today"],
+    ["നാളെ","nāḷe","tomorrow"],
+    ["ഇന്നലെ","innale","yesterday"],
+    ["രാവിലെ","rāvile","morning"],
+    ["വൈകുന്നേരം","vaikunnēram","evening"],
+    ["രാത്രി","rātri","night"],
+    ["ദിവസം","divasam","day"],
+    ["ആഴ്ച","āḻca","week"],
+    ["മാസം","māsam","month"],
+    ["വർഷം","varṣam","year"],
+    ["സമയം","samayam","time"],
+    ["ഞായറാഴ്ച","ñāyaṟāḻca","Sunday"],
+    ["തിങ്കളാഴ്ച","tiṅkaḷāḻca","Monday"],
+    ["ചൊവ്വാഴ്ച","covvāḻca","Tuesday"],
+    ["ബുധനാഴ്ച","budhanāḻca","Wednesday"],
+    ["വ്യാഴാഴ്ച","vyāḻāḻca","Thursday"],
+    ["വെള്ളിയാഴ്ച","veḷḷiyāḻca","Friday"],
+    ["ശനിയാഴ്ച","śaniyāḻca","Saturday"]
+  ],
+  questions: [
+    ["എന്ത്","entŭ","what"],
+    ["എവിടെ","eviṭe","where"],
+    ["എപ്പോൾ","eppōḷ","when"],
+    ["ആര്","ārŭ","who"],
+    ["എന്തുകൊണ്ട്","entukoṇṭŭ","why"],
+    ["എങ്ങനെ","eṅṅane","how"],
+    ["എത്ര","etra","how much / how many"],
+    ["ഏത്","ētŭ","which"]
+  ],
+  verbs: [
+    ["വരൂ","varū","come! (polite)"],
+    ["പോകൂ","pōkū","go! (polite)"],
+    ["ഇരിക്കൂ","irikkū","sit! / please sit"],
+    ["കഴിക്കുക","kaḻikkuka","to eat"],
+    ["കുടിക്കുക","kuṭikkuka","to drink"],
+    ["ഉറങ്ങുക","uṟaṅṅuka","to sleep"],
+    ["വായിക്കുക","vāyikkuka","to read"],
+    ["എഴുതുക","eḻutuka","to write"],
+    ["പറയുക","paṟayuka","to say, tell"],
+    ["കാണുക","kāṇuka","to see"],
+    ["കേൾക്കുക","kēḷkkuka","to hear, listen"],
+    ["പഠിക്കുക","paṭhikkuka","to study, learn"],
+    ["അറിയുക","aṟiyuka","to know"],
+    ["വേണം","vēṇam","want / need"],
+    ["വേണ്ട","vēṇṭa","don't want / no need"]
+  ],
+  greetings: [
+    ["നമസ്കാരം","namaskāram","Hello (respectful greeting)"],
+    ["സുഖമാണോ?","sukhamāṇō?","How are you?","Literally “Is it well?”"],
+    ["സുഖമാണ്","sukhamāṇŭ","I'm fine"],
+    ["നന്ദി","nanni","Thank you"],
+    ["വളരെ നന്ദി","vaḷare nanni","Thank you very much"],
+    ["ക്ഷമിക്കണം","kṣamikkaṇam","Sorry / Excuse me"],
+    ["അതെ","ate","Yes"],
+    ["ശരി","śari","OK / Right"],
+    ["അല്ല","alla","No (it isn't that)","For identity: “Is this a house?” — “No.”"],
+    ["ഇല്ല","illa","No / There isn't / Don't","For existence and actions"],
+    ["എന്റെ പേര് ... എന്നാണ്","ente pērŭ ... ennāṇŭ","My name is ..."],
+    ["നിങ്ങളുടെ പേര് എന്താണ്?","niṅṅaḷuṭe pērŭ entāṇŭ?","What is your name?"],
+    ["സ്വാഗതം","svāgatam","Welcome"],
+    ["ശുഭരാത്രി","śubharātri","Good night"],
+    ["പോയിട്ട് വരാം","pōyiṭṭŭ varām","Bye!","Literally “I'll go and come back” — Malayalis rarely say a final goodbye"]
+  ],
+  gettingby: [
+    ["എനിക്ക് മലയാളം അറിയില്ല","enikkŭ malayāḷam aṟiyilla","I don't know Malayalam"],
+    ["കുറച്ച് മലയാളം അറിയാം","kuṟaccŭ malayāḷam aṟiyām","I know a little Malayalam"],
+    ["മനസ്സിലായി","manassilāyi","I understood"],
+    ["മനസ്സിലായില്ല","manassilāyilla","I didn't understand"],
+    ["ഒന്നുകൂടി പറയാമോ?","onnukūṭi paṟayāmō?","Could you say that again?"],
+    ["പതുക്കെ പറയാമോ?","patukke paṟayāmō?","Could you speak slowly?"],
+    ["ഇംഗ്ലീഷ് അറിയാമോ?","iṅglīṣŭ aṟiyāmō?","Do you know English?"],
+    ["ഇത് എന്താണ്?","itŭ entāṇŭ?","What is this?"],
+    ["ഇതിന് മലയാളത്തിൽ എന്ത് പറയും?","itinŭ malayāḷattil entŭ paṟayum?","What do you call this in Malayalam?"],
+    ["... എവിടെയാണ്?","... eviṭeyāṇŭ?","Where is ...?"],
+    ["സഹായിക്കാമോ?","sahāyikkāmō?","Could you help me?"]
+  ],
+  eating: [
+    ["ഭക്ഷണം കഴിച്ചോ?","bhakṣaṇam kaḻiccō?","Have you eaten?","A very common, caring greeting in Kerala"],
+    ["എനിക്ക് വിശക്കുന്നു","enikkŭ viśakkunnu","I'm hungry"],
+    ["വെള്ളം വേണം","veḷḷam vēṇam","I need water"],
+    ["ഒരു ചായ തരാമോ?","oru cāya tarāmō?","Could I have a tea?"],
+    ["എരിവ് കുറച്ച് മതി","erivŭ kuṟaccŭ mati","Just a little spice, please"],
+    ["നല്ല രുചി","nalla ruci","Tastes good!"],
+    ["മതി","mati","Enough / That's enough"],
+    ["ഇതിന് എത്രയാണ്?","itinŭ etrayāṇŭ?","How much is this?"],
+    ["വില കൂടുതലാണ്","vila kūṭutalāṇŭ","The price is too high"],
+    ["ബിൽ തരൂ","bil tarū","The bill, please"]
+  ]
+};
+
+const DECKS = [
+  {id:"vowels",     kind:"script", title:"Vowels",            ml:"സ്വരങ്ങൾ",        icon:"അ",  desc:"The 15 vowel letters"},
+  {id:"signs",      kind:"script", title:"Vowel signs",       ml:"ചിഹ്നങ്ങൾ",       icon:"കാ", desc:"How vowels attach to consonants"},
+  {id:"consonants", kind:"script", title:"Consonants",        ml:"വ്യഞ്ജനങ്ങൾ",      icon:"ക",  desc:"All 36 consonant letters"},
+  {id:"greetings",  kind:"phrase", title:"Greetings & basics",ml:"അഭിവാദ്യങ്ങൾ",     icon:"🙏", desc:"Hello, thanks, yes and no"},
+  {id:"pronouns",   kind:"vocab",  title:"Pronouns",          ml:"സർവ്വനാമങ്ങൾ",     icon:"ഞാൻ",desc:"I, you, he, she, we"},
+  {id:"numbers",    kind:"vocab",  title:"Numbers",           ml:"അക്കങ്ങൾ",         icon:"൧",  desc:"0–12 and the big ones"},
+  {id:"chillu",     kind:"script", title:"Chillu letters",    ml:"ചില്ലക്ഷരങ്ങൾ",    icon:"ൻ",  desc:"Pure consonants at word ends"},
+  {id:"family",     kind:"vocab",  title:"Family & people",   ml:"കുടുംബം",          icon:"👪", desc:"Amma, acchan, chettan…"},
+  {id:"gettingby",  kind:"phrase", title:"Getting by",        ml:"അത്യാവശ്യം",       icon:"💬", desc:"When you don't understand"},
+  {id:"food",       kind:"vocab",  title:"Food & drink",      ml:"ഭക്ഷണം",           icon:"🍛", desc:"Rice, tea, fish, coconut"},
+  {id:"eating",     kind:"phrase", title:"Eating & shopping", ml:"കടയിൽ",            icon:"🛒", desc:"Order food, ask the price"},
+  {id:"conjuncts",  kind:"script", title:"Common conjuncts",  ml:"കൂട്ടക്ഷരങ്ങൾ",    icon:"ക്ക",desc:"Doubled and joined letters"},
+  {id:"questions",  kind:"vocab",  title:"Question words",    ml:"ചോദ്യങ്ങൾ",        icon:"?",  desc:"What, where, when, why"},
+  {id:"colors",     kind:"vocab",  title:"Colours",           ml:"നിറങ്ങൾ",          icon:"🎨", desc:"Red, green, yellow, blue"},
+  {id:"body",       kind:"vocab",  title:"Body",              ml:"ശരീരം",            icon:"✋", desc:"Head, eyes, hands"},
+  {id:"world",      kind:"vocab",  title:"Nature & places",   ml:"ചുറ്റുപാട്",        icon:"🌴", desc:"House, river, rain, animals"},
+  {id:"time",       kind:"vocab",  title:"Time & days",       ml:"സമയം",             icon:"📅", desc:"Today, tomorrow, weekdays"},
+  {id:"verbs",      kind:"vocab",  title:"Useful verbs",      ml:"ക്രിയകൾ",          icon:"🏃", desc:"Eat, drink, come, go"}
+];
+
+const ITEMS = {}; // id -> item
+for (const d of DECKS) {
+  d.items = RAW[d.id].map((r, i) => {
+    const it = {id: d.id + ":" + i, deck: d.id, kind: d.kind, ml: r[0], tr: r[1], en: r[2], hint: r[3] || ""};
+    if (r[4]) it.ex = {ml: r[4], tr: r[5], en: r[6]};
+    ITEMS[it.id] = it;
+    return it;
+  });
+}
+const deckById = id => DECKS.find(d => d.id === id);
+
+/* =========================================================
+   STORAGE + SPACED REPETITION (Leitner boxes)
+   box 0 = new, 1 = learning ... 5 = mastered
+   ========================================================= */
+const KEY = "padikkam-v1";
+const INTERVALS = [0, 0, 1, 3, 7, 16]; // days until next review per box (box 1 = missed, review today)
+let mem = {};
+function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return mem; } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { mem = S; } }
+const S = Object.assign({cards: {}, xp: 0, streak: 0, lastDay: null, best: 0}, load());
+const today = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); };
+function card(id) { return S.cards[id] || {b: 0, due: 0}; }
+function grade(id, ok) {
+  const c = card(id);
+  c.b = ok ? Math.min(5, Math.max(2, c.b + 1)) : 1; // right → tomorrow+, wrong → relearn today
+  c.due = today() + INTERVALS[c.b];
+  S.cards[id] = c;
+  touchStreak();
+  save();
+}
+function touchStreak() {
+  const t = today();
+  if (S.lastDay === t) return;
+  S.streak = (S.lastDay === t - 1) ? S.streak + 1 : 1;
+  S.best = Math.max(S.best || 0, S.streak);
+  S.lastDay = t;
+}
+const isKnown = id => card(id).b >= 2;
+const isDue = id => { const c = S.cards[id]; return c && c.b > 0 && c.due <= today(); };
+const deckProgress = d => d.items.filter(i => isKnown(i.id)).length / d.items.length;
+const allDue = () => Object.keys(S.cards).filter(id => ITEMS[id] && isDue(id));
+const currentStreak = () => (S.lastDay === today() || S.lastDay === today() - 1) ? S.streak : 0;
+
+/* =========================================================
+   AUDIO (Web Speech API — needs a Malayalam voice on the device)
+   ========================================================= */
+let mlVoice = null;
+function findVoice() {
+  if (!("speechSynthesis" in window)) return;
+  const vs = speechSynthesis.getVoices();
+  const v = vs.find(v => /^ml([-_]|$)/i.test(v.lang)) || null;
+  const had = !!mlVoice; mlVoice = v;
+  if (!had && v) route();
+}
+if ("speechSynthesis" in window) { findVoice(); speechSynthesis.onvoiceschanged = findVoice; }
+function speak(text) {
+  if (!mlVoice) { toast("No Malayalam voice on this device. See Guide → Audio."); return; }
+  const u = new SpeechSynthesisUtterance(text.replace(/\.\.\./g, " "));
+  u.voice = mlVoice; u.lang = mlVoice.lang; u.rate = 0.8;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+const spk = text => mlVoice ? `<button class="spk" data-say="${esc(text)}" aria-label="Play audio" title="Play">🔊</button>` : "";
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const app = $("#app");
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function toast(msg) {
+  const t = document.createElement("div"); t.className = "toast"; t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 2600);
+}
+const pct = x => Math.round(x * 100);
+const isLongMl = s => [...s].length > 4;
+
+let curTab = "home";
+function renderChrome(tab) {
+  if (tab !== null && tab !== undefined) curTab = tab; tab = curTab;
+  const due = allDue().length;
+  $("#topStats").innerHTML =
+    `<span class="pill" title="Day streak">🔥 ${currentStreak()}</span><span class="pill" title="Experience points">⭐ ${S.xp}</span>`;
+  const tabs = [["home","#/","വീട്","Home"],["script","#/script","അ","Script"],["words","#/words","വാ","Words"],["review","#/review","↻","Review" + (due ? ` · ${due}` : "")],["guide","#/guide","?","Guide"]];
+  $("#tabs").innerHTML = tabs.map(([k,h,ic,l]) => `<a href="${h}" class="${k===tab?"on":""}"><span class="ic">${ic}</span>${l}</a>`).join("");
+}
+
+/* =========================================================
+   VIEWS
+   ========================================================= */
+function viewHome() {
+  renderChrome("home");
+  const known = Object.keys(S.cards).filter(isKnown).length;
+  const total = Object.keys(ITEMS).length;
+  const due = allDue().length;
+  const next = DECKS.find(d => deckProgress(d) < 0.8) || DECKS[0];
+  app.innerHTML = `
+    <section class="hero">
+      <div class="big-ml">നമസ്കാരം!</div>
+      <p>Learn to read, say, and understand everyday Malayalam — one small deck at a time.</p>
+      <div class="row">
+        <a class="btn" href="#/deck/${next.id}">Continue: ${esc(next.title)} →</a>
+        ${due ? `<a class="btn ghost" href="#/review">Review ${due} due</a>` : ""}
+      </div>
+    </section>
+    <div class="grid g4" style="margin-top:14px">
+      <div class="card stat"><div class="n">🔥 ${currentStreak()}</div><div class="l">Day streak</div></div>
+      <div class="card stat"><div class="n">${known}</div><div class="l">Cards known</div></div>
+      <div class="card stat"><div class="n">${due}</div><div class="l">Due today</div></div>
+      <div class="card stat"><div class="n">${pct(known/total)}%</div><div class="l">Of the course</div></div>
+    </div>
+    <h2>Your learning path</h2>
+    <div class="card">${DECKS.map((d, i) => {
+      const p = deckProgress(d);
+      return `<a class="deck" href="#/deck/${d.id}" style="${i ? "border-top:1px solid var(--line)" : ""}">
+        <span class="step ${p >= 0.8 ? "done" : ""}">${p >= 0.8 ? "✓" : i + 1}</span>
+        <span class="glyph">${esc(d.icon)}</span>
+        <span class="meta"><h3>${esc(d.title)} <span class="ml muted" style="font-weight:400;font-size:14px">${esc(d.ml)}</span></h3>
+          <small>${esc(d.desc)} · ${d.items.length} cards</small>
+          <div class="bar"><i style="width:${pct(p)}%"></i></div></span>
+      </a>`;}).join("")}
+    </div>
+    <div class="tip"><b>How it works:</b> open a deck, study it with flashcards, then take the quiz. Cards you get right come back after 1, 3, 7 and 16 days, so the ones you struggle with show up most. A deck counts as done at 80% known.</div>`;
+}
+
+function deckGrid(kind) {
+  return DECKS.filter(d => kind === "script" ? d.kind === "script" : d.kind !== "script").map(d => {
+    const p = deckProgress(d);
+    return `<a class="card deck" href="#/deck/${d.id}"><span class="glyph">${esc(d.icon)}</span>
+      <span class="meta"><h3>${esc(d.title)}</h3><small><span class="ml">${esc(d.ml)}</span> · ${d.items.length} cards · ${pct(p)}%</small>
+      <div class="bar"><i style="width:${pct(p)}%"></i></div></span></a>`;
+  }).join("");
+}
+function viewScript() {
+  renderChrome("script");
+  app.innerHTML = `<h1>The Malayalam script</h1>
+    <p class="sub">Malayalam is written left to right in an <i>abugida</i>: each consonant already includes an “a” sound, and other vowels attach as signs. Start with the vowels, then the signs, then the consonants.</p>
+    <div class="grid g2">${deckGrid("script")}</div>
+    <div class="tip">Tip: say each letter out loud as you study it. Pay special attention to pairs like <span class="ml">ത / ട</span> (soft vs. curled-back t) and <span class="ml">ല / ള / ഴ</span> — those are the sounds that make Malayalam sound like Malayalam.</div>`;
+}
+function viewWords() {
+  renderChrome("words");
+  app.innerHTML = `<h1>Words & phrases</h1>
+    <p class="sub">Everyday vocabulary and phrases you can use right away. Romanization is shown under every word, so you can start before you can read the script.</p>
+    <div class="grid g2">${deckGrid("vocab")}</div>`;
+}
+
+function viewDeck(id) {
+  const d = deckById(id); if (!d) return viewHome();
+  renderChrome(d.kind === "script" ? "script" : "words");
+  const p = deckProgress(d);
+  const body = d.kind === "script"
+    ? `<div class="tiles">${d.items.map(it => `<button class="tile ${isKnown(it.id)?"known":""} ${[...it.ml].length>2?"wide":""}" data-letter="${it.id}"><span class="g">${esc(it.ml)}</span><span class="t">${esc(it.tr)}</span></button>`).join("")}</div>
+       <p class="muted center" style="font-size:13px">Tap a letter for its sound and an example word.</p>`
+    : `<div class="card list">${d.items.map(it => `<div class="item"><span class="dot b${card(it.id).b}" title="${["New","Learning","Familiar","Familiar","Strong","Mastered"][card(it.id).b]}"></span>
+         <div class="txt"><div class="mlw">${esc(it.ml)}</div><div class="tr">${esc(it.tr)}</div><div class="en">${esc(it.en)}${it.hint ? ` · <i>${esc(it.hint)}</i>` : ""}</div></div>${spk(it.ml)}</div>`).join("")}</div>`;
+  app.innerHTML = `<a class="back" href="${d.kind === "script" ? "#/script" : "#/words"}">← Back</a>
+    <h1>${esc(d.title)} <span class="ml muted" style="font-weight:400;font-size:20px">${esc(d.ml)}</span></h1>
+    <p class="sub">${esc(d.desc)} · ${d.items.length} cards · ${pct(p)}% known</p>
+    <div class="row" style="margin-bottom:18px">
+      <a class="btn pri" href="#/cards/${d.id}">Flashcards</a>
+      <a class="btn gold" href="#/quiz/${d.id}">Quiz</a>
+    </div>
+    ${id === "signs" ? `<div class="tip">Every consonant works the same way as <span class="ml">ക</span>. Try it: <span class="ml">മ + ാ = മാ</span> (mā), <span class="ml">പ + ി = പി</span> (pi), <span class="ml">ന + േ = നേ</span> (nē).</div>` : ""}
+    ${id === "chillu" ? `<div class="tip">Chillu letters are consonants with no vowel at all, used mostly at the end of words: compare <span class="ml">അവന</span> (avana) with <span class="ml">അവൻ</span> (avan, “he”).</div>` : ""}
+    ${id === "conjuncts" ? `<div class="tip">When two consonants meet with no vowel between them they often merge into one shape. Doubled consonants are held a little longer — <span class="ml">പട്ടി</span> (paṭṭi, dog) vs <span class="ml">പടി</span> (paṭi, step).</div>` : ""}
+    ${body}`;
+}
+
+function openLetter(id) {
+  const it = ITEMS[id];
+  const m = document.createElement("div"); m.className = "modal";
+  m.innerHTML = `<div class="card" role="dialog" aria-modal="true"><button class="x" aria-label="Close">×</button>
+    <div class="glyph">${esc(it.ml)}</div>
+    <div class="tr">${esc(it.tr)}</div>
+    <p class="hint">${esc(it.en)}</p>
+    ${it.ex ? `<div class="ex"><span class="ml">${esc(it.ex.ml)}</span><span><b>${esc(it.ex.tr)}</b> · ${esc(it.ex.en)}</span></div>` : ""}
+    <div class="row" style="justify-content:center;margin-top:16px">${mlVoice ? `<button class="btn" data-say="${esc(it.ex ? it.ex.ml : it.ml)}">🔊 Listen</button>` : ""}</div>
+  </div>`;
+  m.addEventListener("click", e => { if (e.target === m || e.target.closest(".x")) m.remove(); });
+  document.body.appendChild(m);
+}
+
+/* ---------- Flashcards ---------- */
+let FC = null;
+function startCards(ids, title, backHref) {
+  FC = {queue: ids, i: 0, flipped: false, right: 0, title, backHref};
+  drawCard();
+}
+function cardsFor(d) {
+  const due = d.items.filter(i => isDue(i.id));
+  const fresh = d.items.filter(i => card(i.id).b === 0);
+  const rest = d.items.filter(i => !due.includes(i) && !fresh.includes(i));
+  return [...shuffle(due), ...fresh, ...shuffle(rest)].slice(0, 20).map(i => i.id);
+}
+function drawCard() {
+  const q = FC.queue;
+  if (FC.i >= q.length) {
+    app.innerHTML = `<div class="fc-wrap"><div class="card result"><div style="font-size:44px">🎉</div><h1>Session done</h1>
+      <p class="muted">${FC.right} of ${q.length} marked “Got it”. Cards you missed will come back first next time.</p>
+      <div class="row" style="justify-content:center"><a class="btn" href="${FC.backHref}">Back</a><button class="btn pri" id="again">Study again</button></div></div></div>`;
+    $("#again").onclick = () => { FC.i = 0; FC.right = 0; FC.queue = shuffle(q); drawCard(); };
+    return;
+  }
+  const it = ITEMS[q[FC.i]];
+  const front = it.kind === "script" ? `<div class="front">${esc(it.ml)}</div>` : `<div class="front ${isLongMl(it.ml) ? "sm" : ""}">${esc(it.ml)}</div>`;
+  app.innerHTML = `<div class="fc-wrap"><a class="back" href="${FC.backHref}">← ${esc(FC.title)}</a>
+    <div class="progress-top"><span>${FC.i + 1} / ${q.length}</span><div class="bar"><i style="width:${pct(FC.i / q.length)}%"></i></div></div>
+    <div class="card fc" id="fc" tabindex="0">${front}
+      ${FC.flipped ? `<div class="ans"><div class="tr">${esc(it.tr)}</div><div class="en">${esc(it.en)}</div>
+        ${it.hint ? `<div class="hint">${esc(it.hint)}</div>` : ""}
+        ${it.ex ? `<div class="ex"><span class="ml">${esc(it.ex.ml)}</span><span><b>${esc(it.ex.tr)}</b> · ${esc(it.ex.en)}</span></div>` : ""}
+        ${mlVoice ? `<div style="margin-top:12px"><button class="btn" data-say="${esc(it.ex ? it.ex.ml : it.ml)}">🔊 Listen</button></div>` : ""}</div>`
+      : `<div class="tap">Say it out loud, then tap to reveal · Space</div>`}
+    </div>
+    ${FC.flipped ? `<div class="fc-btns"><button class="btn again" id="no">Again <small>(1)</small></button><button class="btn good" id="yes">Got it <small>(2)</small></button></div>` : ""}
+  </div>`;
+  $("#fc").onclick = e => { if (e.target.closest("[data-say]")) return; if (!FC.flipped) { FC.flipped = true; drawCard(); } };
+  if (FC.flipped) { $("#no").onclick = () => answerCard(false); $("#yes").onclick = () => answerCard(true); }
+}
+function answerCard(ok) {
+  const id = FC.queue[FC.i];
+  grade(id, ok);
+  if (ok) { FC.right++; S.xp += 2; save(); }
+  else if (FC.queue.length - FC.i > 1) FC.queue.splice(Math.min(FC.queue.length, FC.i + 4), 0, id); // see it again soon
+  FC.i++; FC.flipped = false; renderChrome(null); drawCard();
+}
+
+/* ---------- Quiz ---------- */
+let QZ = null;
+function startQuiz(d, mode) {
+  const pool = d.items;
+  const n = Math.min(10, pool.length);
+  const picks = shuffle(pool).slice(0, n);
+  QZ = {d, mode, qs: picks.map(it => makeQ(it, pool, mode)), i: 0, score: 0, answered: null};
+  drawQuiz();
+}
+function makeQ(it, pool, mode) {
+  const field = mode === "read" || mode === "listen" ? (it.kind === "script" ? "tr" : "en") : "ml";
+  const seen = new Set([it[field]]);
+  const wrong = shuffle(pool.filter(p => p !== it)).filter(p => !seen.has(p[field]) && seen.add(p[field])).slice(0, 3);
+  return {it, field, opts: shuffle([it, ...wrong])};
+}
+function drawQuiz() {
+  const {d, qs, i, mode} = QZ;
+  if (i >= qs.length) {
+    const s = QZ.score, n = qs.length;
+    app.innerHTML = `<div class="fc-wrap"><div class="card result"><div class="score">${s}/${n}</div>
+      <h1>${s === n ? "Perfect! അടിപൊളി!" : s >= n * 0.7 ? "Nice work! കൊള്ളാം!" : "Keep going!"}</h1>
+      <p class="muted">${s === n ? "“Adipoli” is Kerala slang for awesome." : s >= n * 0.7 ? "“Koḷḷām” means “not bad / pretty good.”" : "Try the flashcards for this deck, then come back."} +${s * 10} XP</p>
+      <div class="row" style="justify-content:center"><a class="btn" href="#/deck/${d.id}">Back to deck</a><button class="btn pri" id="retry">New quiz</button></div></div></div>`;
+    $("#retry").onclick = () => startQuiz(d, mode);
+    return;
+  }
+  const q = qs[i], it = q.it;
+  const modes = [["read", it.kind === "script" ? "Letter → sound" : "Malayalam → English"], ["recall", it.kind === "script" ? "Sound → letter" : "English → Malayalam"]];
+  if (mlVoice) modes.push(["listen", "Listen"]);
+  let prompt;
+  if (mode === "listen") prompt = `<div class="lab">What did you hear?</div><button class="btn pri" data-say="${esc(it.ml)}" id="playq">🔊 Play again</button>`;
+  else if (mode === "read") prompt = `<div class="lab">${it.kind === "script" ? "How does this sound?" : "What does this mean?"}</div><div class="qml ${isLongMl(it.ml) && it.kind !== "script" ? "sm" : ""}">${esc(it.ml)}</div>${it.kind !== "script" ? `<div class="muted" style="margin-top:6px">${QZ.answered ? esc(it.tr) : "&nbsp;"}</div>` : ""}`;
+  else prompt = `<div class="lab">${it.kind === "script" ? "Which letter makes this sound?" : "How do you say this?"}</div><div class="qen">${esc(it.kind === "script" ? it.tr : it.en)}</div>${it.kind === "script" ? `<div class="muted" style="margin-top:6px">${esc(it.en)}</div>` : ""}`;
+  const optMl = q.field === "ml";
+  const long = q.opts.some(o => String(o[q.field]).length > 18);
+  app.innerHTML = `<div class="fc-wrap"><a class="back" href="#/deck/${d.id}">← ${esc(d.title)}</a>
+    <div class="row" style="justify-content:space-between;margin-bottom:12px"><div class="seg">${modes.map(([k, l]) => `<button data-mode="${k}" class="${k === mode ? "on" : ""}">${l}</button>`).join("")}</div></div>
+    <div class="progress-top"><span>${i + 1} / ${qs.length}</span><div class="bar"><i style="width:${pct(i / qs.length)}%"></i></div><span>✓ ${QZ.score}</span></div>
+    <div class="card q-prompt">${prompt}</div>
+    <div class="opts ${long ? "long" : ""}">${q.opts.map((o, k) => {
+      let cls = "opt" + (optMl ? " mlo" : "");
+      if (QZ.answered) { if (o === it) cls += " right"; else if (o === QZ.answered) cls += " wrong"; }
+      return `<button class="${cls}" data-opt="${k}" ${QZ.answered ? "disabled" : ""}>${esc(o[q.field])}</button>`;
+    }).join("")}</div>
+    ${QZ.answered ? `<div class="feedback ${QZ.answered === it ? "ok" : "no"}"><span>${QZ.answered === it ? "Correct!" : "Not quite —"} <b class="${optMl ? "" : ""}"><span class="ml">${esc(it.ml)}</span> = ${esc(it.tr)} · ${esc(it.en)}</b></span><button class="btn pri" id="next">Next →</button></div>` : ""}
+  </div>`;
+  document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => startQuiz(d, b.dataset.mode));
+  document.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => {
+    if (QZ.answered) return;
+    const pick = q.opts[+b.dataset.opt];
+    QZ.answered = pick;
+    const ok = pick === it;
+    if (ok) { QZ.score++; S.xp += 10; }
+    grade(it.id, ok);
+    renderChrome(null); drawQuiz();
+    if (mlVoice && it.kind !== "script") speak(it.ml);
+  });
+  if (QZ.answered) $("#next").onclick = () => { QZ.i++; QZ.answered = null; drawQuiz(); };
+  if (mode === "listen" && !QZ.answered) setTimeout(() => speak(it.ml), 250);
+}
+
+/* ---------- Review ---------- */
+function viewReview() {
+  renderChrome("review");
+  const due = allDue();
+  if (!due.length) {
+    const started = Object.keys(S.cards).length;
+    app.innerHTML = `<h1>Review</h1><div class="card result"><div style="font-size:44px">${started ? "✅" : "🌱"}</div>
+      <h1>${started ? "All caught up" : "Nothing to review yet"}</h1>
+      <p class="muted">${started ? "No cards are due right now. Come back tomorrow, or learn a new deck." : "Study a deck with flashcards or a quiz, and its cards will show up here when they're due."}</p>
+      <a class="btn pri" href="#/">Go to learning path</a></div>`;
+    return;
+  }
+  startCards(shuffle(due).slice(0, 30), "Review", "#/review-done");
+}
+
+/* ---------- Guide ---------- */
+function viewGuide() {
+  renderChrome("guide");
+  const S1 = (ml, tr, gl, en) => `<div class="sentence"><div class="ml">${ml}</div><div class="tr">${tr}</div><div class="gl">${gl}</div><div class="en">${en}</div></div>`;
+  app.innerHTML = `<div class="guide"><h1>Beginner's guide</h1>
+  <p class="sub">The few rules that make everything else click. Malayalam (<span class="ml">മലയാളം</span>) is the language of Kerala, spoken by about 38 million people.</p>
+
+  <h2>Reading the romanization</h2>
+  <div class="card"><table>
+    <tr><th>Mark</th><th>Meaning</th><th>Example</th></tr>
+    <tr><td><b>ā ī ū ē ō</b></td><td>Long vowel — hold it about twice as long</td><td><span class="ml">ആന</span> āna</td></tr>
+    <tr><td><b>ṭ ḍ ṇ ḷ ṣ</b></td><td>Dot below: curl the tongue tip back to the roof of the mouth</td><td><span class="ml">വെള്ളം</span> veḷḷam</td></tr>
+    <tr><td><b>t d</b> (no dot)</td><td>Soft: tongue touches the back of the teeth</td><td><span class="ml">തത്ത</span> tatta</td></tr>
+    <tr><td><b>ḻ</b></td><td>The “zh” sound — curled-back, between r and l</td><td><span class="ml">മഴ</span> maḻa</td></tr>
+    <tr><td><b>ṟ</b></td><td>Strong trilled r; <b>ṟṟ</b> sounds like “tt”</td><td><span class="ml">കാറ്റ്</span> kāṟṟŭ</td></tr>
+    <tr><td><b>c</b></td><td>Always “ch” as in chair</td><td><span class="ml">ചായ</span> cāya</td></tr>
+    <tr><td><b>ñ / ṅ</b></td><td>“ny” in canyon / “ng” in sing</td><td><span class="ml">ഞാൻ</span> ñān</td></tr>
+    <tr><td><b>ŭ</b></td><td>A short, muted “u” at the end of many words (written with <span class="ml">്</span>)</td><td><span class="ml">വീട്</span> vīṭŭ</td></tr>
+    <tr><td><b>h</b> after a letter</td><td>Aspirated — a puff of air (kh, th, ph, bh)</td><td><span class="ml">ഭൂമി</span> bhūmi</td></tr>
+  </table></div>
+
+  <h2>1 · Word order: verb last</h2>
+  <div class="card">
+    ${S1("ഞാൻ ചോറ് കഴിക്കുന്നു","ñān cōṟŭ kaḻikkunnu","I · rice · eat","I eat rice.")}
+    ${S1("അവൾ ചായ കുടിക്കുന്നു","avaḷ cāya kuṭikkunnu","she · tea · drinks","She drinks tea.")}
+  </div>
+  <div class="tip">Good news: verbs don't change for the person. <span class="ml">കഴിക്കുന്നു</span> is “I eat”, “you eat”, “she eats” and “they eat”.</div>
+
+  <h2>2 · Three tenses from one verb</h2>
+  <div class="card"><table>
+    <tr><th>Tense</th><th>Ending</th><th>Example</th></tr>
+    <tr><td>Present</td><td>-unnu</td><td><span class="ml">കഴിക്കുന്നു</span> kaḻikkunnu — eat(s) / am eating</td></tr>
+    <tr><td>Past</td><td>varies, often -i / -u</td><td><span class="ml">കഴിച്ചു</span> kaḻiccu — ate</td></tr>
+    <tr><td>Future</td><td>-um</td><td><span class="ml">കഴിക്കും</span> kaḻikkum — will eat</td></tr>
+  </table></div>
+
+  <h2>3 · “Is” = āṇŭ</h2>
+  <div class="card">
+    ${S1("ഇത് വീടാണ്","itŭ vīṭāṇŭ","this · house-is","This is a house.")}
+    ${S1("എന്റെ പേര് അനു എന്നാണ്","ente pērŭ anu ennāṇŭ","my · name · Anu · (that)-is","My name is Anu.")}
+  </div>
+
+  <h2>4 · Questions: add -ō</h2>
+  <div class="card">
+    ${S1("ഇത് വീടാണോ?","itŭ vīṭāṇō?","this · house-is?","Is this a house?")}
+    ${S1("ചായ വേണോ?","cāya vēṇō?","tea · want?","Do you want tea?")}
+  </div>
+
+  <h2>5 · Two kinds of “no”</h2>
+  <div class="card">
+    ${S1("ഇത് വീടല്ല","itŭ vīṭalla","this · house-is-not","This is not a house. (alla = identity)")}
+    ${S1("ഇവിടെ വെള്ളം ഇല്ല","iviṭe veḷḷam illa","here · water · isn't","There is no water here. (illa = existence / action)")}
+  </div>
+
+  <h2>6 · Being polite</h2>
+  <div class="card pad"><p style="margin:0">Use <span class="ml">നിങ്ങൾ</span> (niṅṅaḷ) for “you” with anyone you don't know well. Add <b>-ū</b> to a verb for a polite request: <span class="ml">ഇരിക്കൂ</span> (irikkū, “please sit”), <span class="ml">വരൂ</span> (varū, “please come”). People often address an older man as <span class="ml">ചേട്ടാ</span> (cēṭṭā) and an older woman as <span class="ml">ചേച്ചീ</span> (cēccī) — “big brother / big sister”.</p></div>
+
+  <h2>Audio</h2>
+  <div class="card pad"><p style="margin:0">${mlVoice ? `✅ A Malayalam voice was found on this device (<b>${esc(mlVoice.name)}</b>). Look for 🔊 buttons and the <b>Listen</b> quiz mode.` : `🔇 No Malayalam text-to-speech voice was found on this device, so audio buttons are hidden. On Android, install Malayalam in <i>Settings → Speech → Google Text-to-speech</i>. Some desktop browsers (like Edge) include Malayalam voices. Everything else works without audio.`}</p></div>
+
+  <h2>Your progress</h2>
+  <div class="card pad"><p style="margin-top:0">Progress is saved in this browser only. Best streak: <b>${S.best || 0}</b> days · XP: <b>${S.xp}</b>.</p>
+    <button class="btn" id="reset">Reset all progress</button></div>
+  </div>`;
+  $("#reset").onclick = e => {
+    const b = e.currentTarget;
+    if (!b.dataset.armed) { b.dataset.armed = "1"; b.textContent = "Tap again to erase everything"; b.classList.add("again"); return; }
+    S.cards = {}; S.xp = 0; S.streak = 0; S.best = 0; S.lastDay = null; save(); route(); toast("Progress reset");
+  };
+}
+
+/* =========================================================
+   ROUTER + GLOBAL EVENTS
+   ========================================================= */
+function route() {
+  const h = location.hash.replace(/^#\/?/, "").split("/");
+  window.scrollTo(0, 0);
+  switch (h[0]) {
+    case "script": return viewScript();
+    case "words": return viewWords();
+    case "deck": return viewDeck(h[1]);
+    case "cards": { const d = deckById(h[1]); if (!d) return viewHome(); renderChrome(d.kind === "script" ? "script" : "words"); return startCards(cardsFor(d), d.title, "#/deck/" + d.id); }
+    case "quiz": { const d = deckById(h[1]); if (!d) return viewHome(); renderChrome(d.kind === "script" ? "script" : "words"); return startQuiz(d, "read"); }
+    case "review": return viewReview();
+    case "review-done": location.hash = "#/"; return;
+    case "guide": return viewGuide();
+    default: return viewHome();
+  }
+}
+window.addEventListener("hashchange", route);
+document.addEventListener("click", e => {
+  const s = e.target.closest("[data-say]"); if (s) { e.stopPropagation(); speak(s.dataset.say); return; }
+  const l = e.target.closest("[data-letter]"); if (l) openLetter(l.dataset.letter);
+});
+document.addEventListener("keydown", e => {
+  if (document.querySelector(".modal")) { if (e.key === "Escape") document.querySelector(".modal").remove(); return; }
+  if (FC && document.getElementById("fc")) {
+    if ((e.key === " " || e.key === "Enter") && !FC.flipped) { e.preventDefault(); FC.flipped = true; drawCard(); }
+    else if (FC.flipped && e.key === "1") answerCard(false);
+    else if (FC.flipped && (e.key === "2" || e.key === " ")) { e.preventDefault(); answerCard(true); }
+  } else if (QZ && document.querySelector(".opts")) {
+    if (!QZ.answered && /^[1-4]$/.test(e.key)) { const b = document.querySelector(`[data-opt="${+e.key - 1}"]`); if (b) b.click(); }
+    else if (QZ.answered && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); const n = $("#next"); if (n) n.click(); }
+  }
+});
+route();
+</script>
+</body>
+</html>
