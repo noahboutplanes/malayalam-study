@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Padikkam · Learn Malayalam</title>
 <meta name="description" content="A free beginner's study app for Malayalam: the script, everyday words, useful phrases, flashcards with spaced repetition, and quizzes.">
-<meta name="theme-color" content="#1F5F3F">
+<meta name="theme-color" content="#4F6238">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/* taste-skill palette: moss-sand (light) / green-black-bone (dark). Sand ground, charcoal type, moss green for
+   actions; the kasavu gold border and the red for misses keep their meaning. */
 :root{
-  --bg:#FBF7EE; --card:#FFFFFF; --ink:#1E1D1A; --muted:#6B675E; --line:#E9E1CF;
-  --green:#1F5F3F; --green-2:#2E7D55; --green-soft:#E4F0E8;
+  --bg:#DDD6C6; --card:#ECE7DD; --ink:#2A2A26; --muted:#59574E; --line:#CBC2AE;
+  --green:#4F6238; --green-2:#3F5A2A; --green-soft:#DCE1CE;
   --gold:#B8901C; --gold-soft:#F6EBC8; --red:#B3412E; --red-soft:#F7E1DC;
   --shadow:0 1px 2px rgba(30,29,26,.06),0 4px 16px rgba(30,29,26,.06);
   --ml:"Noto Sans Malayalam","Malayalam Sangam MN","Malayalam MN","Nirmala UI","Kartika",sans-serif;
@@ -20,8 +22,8 @@
   --r:16px;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#121410;--card:#1B1E18;--ink:#EDEAE2;--muted:#A29E93;--line:#2D3128;
-    --green:#6FC394;--green-2:#86D3A8;--green-soft:#1F3428;--gold:#D9B64D;--gold-soft:#3A321A;
+  :root{--bg:#161C1A;--card:#1F2725;--ink:#E3E2DA;--muted:#8E948D;--line:#2E3835;
+    --green:#9FC7B8;--green-2:#B5D6C9;--green-soft:#22302B;--gold:#D9B64D;--gold-soft:#3A321A;
     --red:#E58A78;--red-soft:#3D231E;--shadow:none}
 }
 *{box-sizing:border-box}
@@ -59,16 +61,16 @@ p{line-height:1.55}
 .stat .n{font-size:26px;font-weight:700}
 .stat .l{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
 .hero{padding:22px;background:linear-gradient(135deg,var(--green),var(--green-2));color:#fff;border:none;border-radius:var(--r);position:relative;overflow:hidden}
-@media (prefers-color-scheme:dark){.hero{background:linear-gradient(135deg,#1F5F3F,#2E7D55)}}
+@media (prefers-color-scheme:dark){.hero{background:linear-gradient(135deg,#3F5A2A,#4F6238)}}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(90deg,#D9B64D 0 14px,#B8901C 14px 18px)}
 .hero h1{color:#fff}
 .hero p{margin:4px 0 16px;opacity:.92}
 .hero .big-ml{font-family:var(--ml);font-size:40px;font-weight:700;line-height:1.3}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--card);padding:10px 16px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none}
 .btn.pri{background:var(--green);border-color:var(--green);color:#fff}
-@media (prefers-color-scheme:dark){.btn.pri{color:#0f1a13}}
+@media (prefers-color-scheme:dark){.btn.pri,.step.done{color:#161C1A}}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
-.hero .btn{background:#fff;color:#1F5F3F;border-color:#fff}
+.hero .btn{background:#fff;color:#3F5A2A;border-color:#fff}
 .hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
